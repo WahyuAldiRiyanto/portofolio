@@ -1,0 +1,466 @@
+/* =============================================================
+   style.css
+   Stylesheet utama untuk Website Portofolio Pribadi
+   Tema warna : Biru & Putih
+   Catatan    : Murni CSS (tanpa framework), dibuat agar mudah
+                dipahami oleh mahasiswa pemula.
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   1. RESET & VARIABLE WARNA
+   ------------------------------------------------------------- */
+:root {
+    --biru-tua: #0b3d91;     /* warna biru gelap untuk header/footer */
+    --biru-utama: #1565c0;   /* warna biru utama untuk tombol & aksen */
+    --biru-muda: #e3f2fd;    /* warna biru sangat muda untuk background section */
+    --putih: #ffffff;
+    --abu-teks: #333333;
+    --abu-border: #dbe9f7;
+    --bayangan: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* supaya padding & border tidak menambah lebar elemen */
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--abu-teks);
+    background-color: var(--putih);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* -------------------------------------------------------------
+   2. HEADER & NAVIGASI
+   ------------------------------------------------------------- */
+header {
+    background-color: var(--biru-tua);
+    color: var(--putih);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--bayangan);
+}
+
+header .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header .logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    font-weight: 500;
+    padding: 6px 4px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    border-bottom: 2px solid var(--putih);
+}
+
+/* -------------------------------------------------------------
+   3. HERO / HALAMAN HOME
+   ------------------------------------------------------------- */
+.hero {
+    background-color: var(--biru-muda);
+    padding: 60px 0;
+    text-align: center;
+}
+
+.hero img.foto-profil {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    border: 6px solid var(--putih);
+    box-shadow: var(--bayangan);
+}
+
+.hero h1 {
+    color: var(--biru-tua);
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+.hero h2 {
+    color: var(--biru-utama);
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--abu-teks);
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 26px;
+    background-color: var(--biru-utama);
+    color: var(--putih);
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--biru-tua);
+}
+
+/* -------------------------------------------------------------
+   4. SECTION UMUM (konten halaman)
+   ------------------------------------------------------------- */
+.section {
+    padding: 50px 0;
+}
+
+.section h2.judul-section {
+    color: var(--biru-tua);
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+    text-align: center;
+    position: relative;
+}
+
+.section h2.judul-section::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--biru-utama);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.card {
+    background-color: var(--putih);
+    border: 1px solid var(--abu-border);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: var(--bayangan);
+    margin-bottom: 20px;
+}
+
+/* -------------------------------------------------------------
+   5. HALAMAN TENTANG SAYA
+   ------------------------------------------------------------- */
+.biodata-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.biodata-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--abu-border);
+    vertical-align: top;
+}
+
+.biodata-table td:first-child {
+    font-weight: 600;
+    color: var(--biru-tua);
+    width: 160px;
+}
+
+.hobi-list li {
+    background-color: var(--biru-muda);
+    padding: 10px 16px;
+    margin-bottom: 8px;
+    border-left: 4px solid var(--biru-utama);
+    border-radius: 4px;
+}
+
+/* -------------------------------------------------------------
+   6. HALAMAN PORTOFOLIO
+   ------------------------------------------------------------- */
+.grid-portofolio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.proyek-card h3 {
+    color: var(--biru-tua);
+    margin-bottom: 8px;
+}
+
+.proyek-card .tanggal {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--biru-utama);
+    background-color: var(--biru-muda);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.kosong {
+    text-align: center;
+    color: #777;
+    padding: 30px;
+}
+
+/* -------------------------------------------------------------
+   7. HALAMAN KONTAK
+   ------------------------------------------------------------- */
+.kontak-list {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.kontak-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--abu-border);
+}
+
+.kontak-item .ikon {
+    font-size: 1.4rem;
+    color: var(--biru-utama);
+    width: 30px;
+    text-align: center;
+}
+
+.kontak-item .label {
+    font-weight: 600;
+    color: var(--biru-tua);
+    display: block;
+}
+
+/* -------------------------------------------------------------
+   8. FORM (Login & CRUD Admin)
+   ------------------------------------------------------------- */
+.form-box {
+    max-width: 420px;
+    margin: 60px auto;
+    background-color: var(--putih);
+    padding: 32px;
+    border-radius: 10px;
+    box-shadow: var(--bayangan);
+    border: 1px solid var(--abu-border);
+}
+
+.form-box h2 {
+    text-align: center;
+    color: var(--biru-tua);
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--abu-teks);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--abu-border);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--biru-utama);
+}
+
+.alert {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+}
+
+.alert-error {
+    background-color: #fdecea;
+    color: #b71c1c;
+    border: 1px solid #f5c2c0;
+}
+
+.alert-success {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #c3e6c5;
+}
+
+/* -------------------------------------------------------------
+   9. HALAMAN ADMIN (Dashboard & Tabel)
+   ------------------------------------------------------------- */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.tabel-admin {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--putih);
+    box-shadow: var(--bayangan);
+}
+
+.tabel-admin th,
+.tabel-admin td {
+    padding: 12px 14px;
+    border: 1px solid var(--abu-border);
+    text-align: left;
+}
+
+.tabel-admin th {
+    background-color: var(--biru-utama);
+    color: var(--putih);
+}
+
+.tabel-admin tr:nth-child(even) {
+    background-color: var(--biru-muda);
+}
+
+.aksi a {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 5px;
+    margin-right: 4px;
+    font-size: 0.85rem;
+    color: var(--putih);
+}
+
+.aksi .edit {
+    background-color: #f9a825;
+}
+
+.aksi .hapus {
+    background-color: #c62828;
+}
+
+.btn-tambah {
+    background-color: var(--biru-utama);
+    color: var(--putih);
+    padding: 10px 18px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.btn-batal {
+    background-color: #9e9e9e;
+    color: var(--putih);
+    padding: 10px 18px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+/* -------------------------------------------------------------
+   10. FOOTER
+   ------------------------------------------------------------- */
+footer {
+    background-color: var(--biru-tua);
+    color: var(--putih);
+    text-align: center;
+    padding: 18px 0;
+    margin-top: 40px;
+}
+
+/* -------------------------------------------------------------
+   11. RESPONSIVE (Mobile)
+   ------------------------------------------------------------- */
+@media (max-width: 768px) {
+    header .header-inner {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .biodata-table td:first-child {
+        width: 110px;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tabel-admin {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero img.foto-profil {
+        width: 150px;
+        height: 150px;
+    }
+
+    .form-box {
+        margin: 30px 16px;
+        padding: 24px;
+    }
+}
